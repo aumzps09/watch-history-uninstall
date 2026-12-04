@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Watch History — Sync Key</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #0f1419;
+        --card: #1a222c;
+        --text: #e7ecf1;
+        --muted: #9aa7b5;
+        --accent: #5b8def;
+        --ok: #3ecf8e;
+        --warn: #e6a23c;
+        --border: #2a3542;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f4f6f8;
+          --card: #fff;
+          --text: #1a222c;
+          --muted: #5c6b7a;
+          --border: #d7dee5;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      main {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+      }
+      h1 {
+        font-size: 1.35rem;
+        margin: 0 0 0.5rem;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-top: 1.25rem;
+      }
+      .key {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 1.05rem;
+        word-break: break-all;
+        padding: 0.85rem 1rem;
+        border-radius: 8px;
+        border: 1px dashed var(--border);
+        background: color-mix(in srgb, var(--bg) 65%, transparent);
+        margin: 0.75rem 0 1rem;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 8px;
+        padding: 0.55rem 0.9rem;
+        font: inherit;
+        cursor: pointer;
+        background: var(--accent);
+        color: #fff;
+      }
+      button.secondary {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .banner {
+        border-radius: 10px;
+        padding: 0.85rem 1rem;
+        margin-top: 1rem;
+        font-size: 0.95rem;
+      }
+      .banner.warn {
+        background: color-mix(in srgb, var(--warn) 18%, transparent);
+        border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border));
+      }
+      .banner.ok {
+        background: color-mix(in srgb, var(--ok) 14%, transparent);
+        border: 1px solid color-mix(in srgb, var(--ok) 40%, var(--border));
+      }
+      ul {
+        margin: 0.5rem 0 0;
+        padding-left: 1.2rem;
+        color: var(--muted);
+      }
+      #status {
+        min-height: 1.25rem;
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        color: var(--ok);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Watch History</h1>
+      <p class="muted" id="lead">
+        คุณเพิ่งถอนการติดตั้งส่วนขยาย — Sync Key ในเครื่องและ Chrome sync ถูกลบแล้ว
+      </p>
+
+      <div class="card" id="with-key" hidden>
+        <strong>คัดลอก Sync Key นี้ไว้</strong>
+        <p class="muted" style="margin: 0.35rem 0 0">
+          ใช้วางใน Settings หลังติดตั้งใหม่ หรือสร้างรหัสจับคู่จากเครื่องอื่นที่ยังมีรหัสชุดนี้
+        </p>
+        <div class="key" id="key-value"></div>
+        <div class="row">
+          <button type="button" id="copy-btn">คัดลอก Sync Key</button>
+        </div>
+        <div id="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card" id="without-key" hidden>
+        <strong>ไม่พบ Sync Key ในลิงก์นี้</strong>
+        <p class="muted" style="margin: 0.35rem 0 0">
+          ถ้ายังมีเครื่องอื่นที่ติดตั้ง Watch History อยู่ ให้เปิด Settings แล้วใช้รหัสจับคู่
+          หรือคัดลอก Sync Key จากเครื่องนั้น
+        </p>
+      </div>
+
+      <div class="banner warn">
+        <strong>ครั้งหน้าเวลาอัปเดตตอนพัฒนา</strong>
+        <ul>
+          <li>ใช้ปุ่ม <em>Reload</em> ที่ chrome://extensions — ไม่ลบ Sync Key</li>
+          <li>ปุ่ม <em>Remove</em> ลบทั้ง local และ Chrome sync ของส่วนขยายนี้</li>
+          <li>คัดลอก Sync Key หรือใช้รหัสจับคู่ก่อนกด Remove</li>
+        </ul>
+      </div>
+
+      <div class="banner ok" style="margin-top: 0.75rem">
+        <strong>Next time you update while developing</strong>
+        <ul>
+          <li>Use <em>Reload</em> on chrome://extensions — keeps your Sync Key</li>
+          <li><em>Remove</em> deletes local and Chrome sync data for this extension</li>
+          <li>Copy the Sync Key or use a pairing code before Remove</li>
+        </ul>
+      </div>
+    </main>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var key = (params.get("key") || "").trim();
+        var withKey = document.getElementById("with-key");
+        var withoutKey = document.getElementById("without-key");
+        var keyEl = document.getElementById("key-value");
+        var statusEl = document.getElementById("status");
+        var copyBtn = document.getElementById("copy-btn");
+
+        if (key.length >= 6) {
+          withKey.hidden = false;
+          keyEl.textContent = key;
+          copyBtn.addEventListener("click", function () {
+            var done = function () {
+              statusEl.textContent = "คัดลอกแล้ว / Copied";
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(key).then(done).catch(function () {
+                window.prompt("Copy Sync Key", key);
+                done();
+              });
+            } else {
+              window.prompt("Copy Sync Key", key);
+              done();
+            }
+          });
+        } else {
+          withoutKey.hidden = false;
+        }
+      })();
+    </script>
+  </body>
+</html>
